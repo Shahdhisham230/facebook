@@ -1,0 +1,152 @@
+
+import 'package:flutter/material.dart';
+
+class PostWidget extends StatelessWidget {
+  final String profileImage;
+  final String name;
+  final String time;
+  final String postImage;
+
+  const PostWidget({
+    super.key,
+    required this.profileImage,
+    required this.name,
+    required this.time,
+    required this.postImage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+
+       
+        Padding(
+          padding: const EdgeInsets.all(10),
+
+          child: Row(
+            children: [
+
+              CircleAvatar(
+                radius: 22,
+                backgroundImage: AssetImage(profileImage),
+              ),
+
+              const SizedBox(width: 8),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 3),
+
+                    Text(
+                      time,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF898F9C),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(Icons.more_horiz),
+              ),
+
+            ],
+          ),
+        ),
+
+        
+
+        Image.asset(
+          
+          postImage,
+          width: double.infinity,
+          height: 300,
+          fit: BoxFit.cover,
+        ),
+
+       
+
+      
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+
+                    Row(
+                      children: [
+
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.favorite_border,
+                            size: 23,
+                            color: Color(0xFF242527),
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.chat_bubble_outline,
+                            size: 22,
+                            color: Color(0xFF242527),
+                          ),
+                        ),
+
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.send_outlined,
+                            size: 22,
+                            color: Color(0xFF242527),
+                          ),
+                        ),
+
+                      ],
+                    ),
+
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(
+                        Icons.bookmark_border,
+                        size: 23,
+                        color: Color(0xFF242527),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+
+
+        const Divider(
+          height: 1,
+          color: Color(0xFFE4E6EB),
+        ),
+
+      ],
+    );
+  }
+}

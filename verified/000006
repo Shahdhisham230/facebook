@@ -1,0 +1,121 @@
+
+import 'package:flutter/material.dart';
+
+class StoryWidget extends StatelessWidget {
+  final String image;
+  final String profileImage;
+  final String name;
+  final bool isCreateStory;
+
+  const StoryWidget({
+  super.key,
+  required this.image,
+  required this.profileImage,
+  this.name = '',
+  this.isCreateStory = false,
+});
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 110,
+      child: Column(
+        children: [
+
+                      
+           
+Stack(
+  clipBehavior: Clip.none,
+  children: [
+
+    Container(
+      height: 160,
+      width: 100,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        image: DecorationImage(
+          image: AssetImage(image),
+          fit: BoxFit.cover,
+        ),
+      ),
+    ),
+
+    if (isCreateStory)
+      Positioned(
+        bottom: 0,
+        left: 0,
+        right: 0,
+        child: Container(
+          height: 65,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(12),
+              bottomRight: Radius.circular(12),
+            ),
+          ),
+          child: const Center(
+            child: Text(
+              'Create a\nStory',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                color: Color(0xFF242527),
+              ),
+            ),
+          ),
+        ),
+      ),
+
+    if (isCreateStory)
+      const Positioned(
+        bottom: 47,
+        left: 0,
+        right: 0,
+        child: CircleAvatar(
+          radius: 17,
+          backgroundColor: Color(0xFF1877F2),
+          child: Icon(
+            Icons.add,
+            color: Colors.white,
+            size: 24,
+          ),
+        ),
+      ),
+
+    if (!isCreateStory)
+      Positioned(
+        top: 8,
+        left: 8,
+        child: CircleAvatar(
+          radius: 18,
+          backgroundColor: Colors.white,
+          child: CircleAvatar(
+            radius: 16,
+            backgroundImage: AssetImage(profileImage),
+          ),
+        ),
+      ),
+
+  ],
+),
+
+
+
+          const SizedBox(height: 5),
+       
+          Text(
+            
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+}

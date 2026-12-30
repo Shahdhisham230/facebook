@@ -1,0 +1,241 @@
+import 'package:flutter/material.dart';
+import '../widgets/story_widget.dart';
+import '../widgets/post_widget.dart';
+class HomeScreen extends StatefulWidget{
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Facebook',
+                    style: TextStyle(
+                      color: Color(0xFF1877F2),
+                      fontSize: 30,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(Icons.add_circle),
+                      ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(Icons.search),
+                      ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(Icons.chat),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.home,
+                  color: Color(0xFF1877F2),
+                  size: 25,
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.ondemand_video_outlined,
+                  color: Color(0xFF898F9C),
+                  size: 25,
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.storefront_outlined,
+                  color: Color(0xFF898F9C),
+                  size: 25,
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.account_circle_outlined,
+                  color: Color(0xFF898F9C),
+                  size: 25,
+                ),
+              ),
+
+              IconButton(
+                onPressed: () {},
+                icon: const Icon(
+                  Icons.notifications_none,
+                  color: Color(0xFF898F9C),
+                  size: 25,
+                ),
+              ),
+
+                      const CircleAvatar(
+                    radius: 11,
+                    backgroundImage: AssetImage(
+                      'assets/images/profile.png',
+                    ),
+                  ),
+
+            ],
+          ),
+           const Divider(
+            height: 1,
+            color: Color(0xFFE4E6EB),
+          ),
+          Padding(
+  padding: const EdgeInsets.symmetric(
+    horizontal: 12,
+    vertical: 10,
+  ),
+
+  child: Row(
+    children: [
+
+      const CircleAvatar(
+        radius: 18,
+        backgroundImage: AssetImage(
+          'assets/images/profile.png',
+        ),
+      ),
+
+      const SizedBox(width: 10),
+
+      const Expanded(
+        child: TextField(
+          decoration: InputDecoration(
+            hintText: "What's in Your Mind?",
+            hintStyle: TextStyle(
+              color: Color(0xFF898F9C),
+              fontSize: 14,
+            ),
+            border: InputBorder.none,
+            isDense: true,
+          ),
+        ),
+      ),
+
+      IconButton(
+        onPressed: () {},
+        icon: const Icon(
+          Icons.photo_library,
+          color: Color(0xFF00C853),
+          size: 23,
+        ),
+      ),
+
+    ],
+  ),
+),
+
+const Divider(
+  height: 1,
+  color: Color(0xFFE4E6EB),
+),
+
+
+SizedBox(
+  height: 195,
+  child: ListView(
+    scrollDirection: Axis.horizontal,
+    physics: const BouncingScrollPhysics(),
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    children: [
+
+      StoryWidget(
+        image: 'assets/images/profile.png',
+        profileImage: 'assets/images/profile.jpg',
+        isCreateStory: true,
+      ),
+
+      StoryWidget(
+        image: 'assets/images/storyhany.png',
+        profileImage: 'assets/images/profilehany.png',
+        name: 'hany',
+      ),
+
+      StoryWidget(
+        image: 'assets/images/storymo.png',
+        profileImage: 'assets/images/profilemo.png',
+        name: 'mosalah',
+      ),
+
+      StoryWidget(
+        image: 'assets/images/storyhay.png',
+        profileImage: 'assets/images/profilehay.png',
+        name: 'haissam',
+      ),
+
+    ],
+  ),
+),
+
+Expanded(
+  child: ListView(
+    scrollDirection: Axis.vertical,
+    children: const [
+
+      PostWidget(
+        profileImage: 'assets/images/profilemo.png',
+        name: 'Mosalah',
+        time: '8h',
+        postImage: 'assets/images/post.png',
+      ),
+
+      PostWidget(
+        profileImage: 'assets/images/storyhay.png',
+        name: 'Haissam',
+        time: '5h',
+        postImage: 'assets/images/haissampost.jpg',
+      ),
+
+    ],
+  ),
+),
+
+
+const Divider(
+  height: 8,
+  thickness: 6,
+  color: Color(0xFFE4E6EB),
+),
+
+
+          ],
+          
+        ),
+      ),
+    );
+  }
+}
